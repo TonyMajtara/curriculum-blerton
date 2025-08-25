@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blerton Majtara — Curriculum Vitae</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --gold:#d4af37;
+      --gold-soft:#e8d7a1;
+      --overlay-bg: rgba(0,0,0,0.82);
+    }
+    body{
+      background:#fffdf8;
+      color:#121212;
+      font-family:'Inter', sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .gold-gradient{background:linear-gradient(135deg, var(--gold), var(--gold-soft));}
+    .hairline{box-shadow:inset 0 0 0 1px rgba(212,175,55,.35);}
+    .serif{font-family:'Playfair Display', serif;}
+    .hidden{display:none;}
+
+    /* Gallery hover */
+    .gallery-item {
+      overflow: hidden;
+      transition: transform .28s ease, box-shadow .28s ease;
+      will-change: transform;
+      cursor: zoom-in;
+    }
+    .gallery-item img,
+    .gallery-item video {
+      transition: transform .35s ease;
+      transform-origin: center center;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-item:focus,
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      z-index: 1;
+    }
+    .gallery-item:focus img,
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--overlay-bg);
+      z-index: 60;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #lightbox-inner {
+      max-width: 1100px;
+      max-height: 90vh;
+      width: 100%;
+      border-radius: 12px;
+      background: transparent;
+      position: relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow: hidden;
+      transform: translateY(8px) scale(.98);
+      transition: transform .28s cubic-bezier(.2,.8,.2,1);
+    }
+    #lightbox.open #lightbox-inner {
+      transform: translateY(0) scale(1);
+    }
+    #lightbox img,
+    #lightbox video {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+      background: #fff;
+    }
+
+    /* controls */
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      top: 14px;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      backdrop-filter: blur(3px);
+    }
+    .lb-close { right: 14px; }
+    .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+
+    /* caption */
+    .lb-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 14px;
+      background: rgba(0,0,0,0.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    /* small screens tweaks */
+    @media (max-width: 640px){
+      #lightbox-inner { padding: 0.6rem; }
+      .lb-prev, .lb-next { display:none; }
+      .lb-close { top: 10px; right: 8px; padding:6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gold-gradient h-1.5 w-full"></div>
+  <main class="max-w-5xl mx-auto p-6 md:p-10">
+
+    <!-- Switch Lingua -->
+    <div class="flex justify-end mb-4">
+      <button id="langSwitch" class="px-4 py-2 rounded-2xl hairline bg-white hover:bg-neutral-50 transition">English</button>
+    </div>
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row gap-6 items-center bg-white p-6 rounded-2xl hairline">
+      <img src="https://www.dropbox.com/scl/fi/mfungfbuv5hdtlflkdq22/IMG-20250729-WA0007.jpeg?rlkey=osnv32detz00al0zgwfe00ws5&st=4rxmgrlj&raw=1" alt="Foto profilo Blerton Majtara" class="w-32 h-32 rounded-2xl object-cover" />
+      <div>
+        <h1 class="serif text-3xl font-bold">Blerton Majtara</h1>
+        <p class="mt-1 text-lg">Cameriere professionista · Luxury Hospitality</p>
+        <p class="mt-2 text-sm">📧 blertonmajtara@gmail.com · 📱 +39 388 4613 555 · Orsago (TV), Italia</p>
+        <p class="text-sm">Nato il 10/05/1998</p>
+      </div>
+    </header>
+
+    <!-- Italiano -->
+    <section id="it">
+      <h2 class="serif text-2xl mt-8 font-semibold">Esperienze Professionali</h2>
+      <ul class="mt-3 space-y-4 text-sm leading-relaxed">
+        <li><strong>Villa di Piazzano — Small Luxury Hotel</strong> 24/03/2025 – 03/11/2025 (attualmente)<br>Chef de rang: Servizio ai tavoli, esecuzione lampada/flambé, taglio carni a vista, caffetteria, buffet.</li>
+        <li><strong>Hotel Pillon ***s (VE)</strong> 05/2021 – 09/2024 (stagione estiva)<br>Chef de rang: Servizio di colazione, pranzo e cena. Gestione rango e buffet.<br>Barman: Caffetteria, cocktails e aperitivi.</li>
+        <li><strong>Alba Café Staten Island (NY)</strong> 12/2023 – 03/2024<br>Lavoro temporaneo negli Stati Uniti, locale etnico. Mansioni di barista e cameriere.</li>
+        <li><strong>Baita Vallongia Hutte (BZ)</strong> 12/2021 – 04/2023 (stagione invernale)<br>Cameriere con palmare, sostituzione banconiere in caso di bisogno.</li>
+        <li><strong>Agriturismo Il Mulino (TV)</strong> 11/2018 – 05/2021<br>Presa comande, gestione rapporto con gli ospiti, servizio ai tavoli, cassa.</li>
+        <li><strong>Hotel Victoria **** (VE)</strong> 05/2018 – 09/2018<br>Commis de rang.</li>
+        <li><strong>Pizzeria El Mordisco (PN)</strong> 05/2017 – 05/2018<br>Barista e cameriere.</li>
+        <li><strong>Ristorante Cial De Brent (PN)</strong> 05/2017 – 05/2018<br>Stesso gestionale di “El Mordisco”.</li>
+        <li><strong>Bar Al Municipio (TV)</strong> 03/2016 – 05/2018<br>Aiuto barista.</li>
+      </ul>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Formazione</h2>
+      <p class="mt-2 text-sm">Diploma settore sala e vendita – Istituto Alberghiero “A. Beltrame”, Vittorio Veneto (TV)</p>
+      <p class="text-sm">Master Food & Beverage manager – “DIEFFE” Noventa Padovana (PD)</p>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Lingue</h2>
+      <p class="mt-2 text-sm">Albanese/Italiano: madrelingua · Inglese: B2 · Tedesco: A2</p>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Descrizione personale</h2>
+      <p class="mt-2 text-sm">Persona di buona presenza, con esperienza variegata nella ristorazione. Flessibile, dinamico e ambizioso. Ottimo rapporto con i clienti e sensibilità ai loro bisogni. Abile con software e tecnologie di gestione.</p>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Referenze</h2>
+      <p class="mt-2 text-sm">Hotel Pillon — +39 0431 439696<br>Titolare Vallongia — +39 338 7690757<br>Agriturismo Il Mulino — +39 393 5860594 <br> Villa Di Piazzano Restaurant Manager — +39 338 6808308</p>
+    </section>
+
+    <!-- English -->
+    <section id="en" class="hidden">
+      <h2 class="serif text-2xl mt-8 font-semibold">Work Experience</h2>
+      <ul class="mt-3 space-y-4 text-sm leading-relaxed">
+        <li><strong>Villa di Piazzano — Small Luxury Hotel</strong> 24/03/2025 – 03/11/2025 (currently)<br>Chef de Rang: Table service, flambé preparation, tableside carving, coffee service, buffet.</li>
+        <li><strong>Hotel Pillon ***s (VE)</strong> 05/2021 – 09/2024 (summer seasons)<br>Chef de Rang: Breakfast, lunch and dinner service. Station and buffet management.<br>Bartender: Coffee service, cocktails, aperitifs.</li>
+        <li><strong>Alba Café Staten Island (NY)</strong> 12/2023 – 03/2024<br>Temporary work in the United States, ethnic venue. Duties as barista and waiter.</li>
+        <li><strong>Baita Vallongia Hutte (BZ)</strong> 12/2021 – 04/2023 (winter seasons)<br>Waiter with handheld ordering system, occasional bar backup.</li>
+        <li><strong>Agriturismo Il Mulino (TV)</strong> 11/2018 – 05/2021<br>Order taking, guest relations, table service, cashier duties.</li>
+        <li><strong>Hotel Victoria **** (VE)</strong> 05/2018 – 09/2018<br>Commis de rang.</li>
+        <li><strong>Pizzeria El Mordisco (PN)</strong> 05/2017 – 05/2018<br>Barista and waiter.</li>
+        <li><strong>Ristorante Cial De Brent (PN)</strong> 05/2017 – 05/2018<br>Worked under same management as “El Mordisco”.</li>
+        <li><strong>Bar Al Municipio (TV)</strong> 03/2016 – 05/2018<br>Assistant barista.</li>
+      </ul>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Education</h2>
+      <p class="mt-2 text-sm">Diploma in Food & Beverage Service – Istituto Alberghiero “A. Beltrame”, Vittorio Veneto (TV)</p>
+      <p class="text-sm">Master in Food & Beverage Management – “DIEFFE” Noventa Padovana (PD)</p>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Languages</h2>
+      <p class="mt-2 text-sm">Albanian/Italian: native · English: B2 · German: A2</p>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">Personal Statement</h2>
+      <p class="mt-2 text-sm">Well-presented professional with extensive experience in hospitality. Flexible, dynamic and ambitious. Strong customer relations skills and sensitivity to guest needs. Skilled with hospitality software and management technology.</p>
+
+      <h2 class="serif text-2xl mt-8 font-semibold">References</h2>
+      <p class="mt-2 text-sm">Hotel Pillon — +39 0431 439696<br>Owner Vallongia — +39 338 7690757<br>Agriturismo Il Mulino — +39 393 5860594</p>
+    </section>
+
+    <!-- Gallery -->
+    <section class="mt-10 bg-white p-6 rounded-2xl hairline" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="serif text-2xl font-semibold">Gallery</h2>
+      <div id="gallery" class="grid gap-4 mt-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Mantengo TUTTI gli URL e l'ordine originale (alt migliorati per accessibilità) -->
+        <div class="gallery-item rounded-xl hairline object-cover w-full h-56" tabindex="0" data-type="image" data-src="https://www.dropbox.com/scl/fi/zw5blppyo1cgcwlf6wj60/morettini.jpg?rlkey=i8s6rwtutlyju4mxpav0seyib&st=mghhhytf&raw=1" aria-label="Apri immagine 1 - Blerton">
+          <img src="https://www.dropbox.com/scl/fi/zw5blppyo1cgcwlf6wj60/morettini.jpg?rlkey=i8s6rwtutlyju4mxpav0seyib&st=mghhhytf&raw=1" alt="Blerton al lavoro - foto 1" class="rounded-xl object-cover w-full h-56" />
+        </div>
+
+        <div class="gallery-item rounded-xl hairline object-cover w-full h-56" tabindex="0" data-type="image" data-src="https://www.dropbox.com/scl/fi/rwfmud43975ojicdnsfli/FB_IMG_1716162647669.jpg?rlkey=iqs9q8ti2epq6i0ajgrdnehts&st=h3o9eu2t&raw=1" aria-label="Apri immagine 2 - Blerton">
+          <img src="https://www.dropbox.com/scl/fi/rwfmud43975ojicdnsfli/FB_IMG_1716162647669.jpg?rlkey=iqs9q8ti2epq6i0ajgrdnehts&st=h3o9eu2t&raw=1" alt="Blerton sorridente - foto 2" class="rounded-xl object-cover w-full h-56" />
+        </div>
+
+        <div class="gallery-item rounded-xl hairline object-cover w-full h-56" tabindex="0" data-type="image" data-src="https://www.dropbox.com/scl/fi/0vka338vw794ebh25z2up/20240130_100451.jpg?rlkey=2att21w7nd9v6pq0xehw5mpf7&st=ddtniqaj&raw=1" aria-label="Apri immagine 3 - Blerton">
+          <img src="https://www.dropbox.com/scl/fi/0vka338vw794ebh25z2up/20240130_100451.jpg?rlkey=2att21w7nd9v6pq0xehw5mpf7&st=ddtniqaj&raw=1" alt="Blerton ritratto professionale - foto 3" class="rounded-xl object-cover w-full h-56" />
+        </div>
+
+        <div class="gallery-item rounded-xl hairline object-cover w-full h-56" tabindex="0" data-type="image" data-src="https://www.dropbox.com/scl/fi/thm3fyd5eigr6r5yzjwmh/20240630_210859.jpg?rlkey=yvkiuvi6rivip64tuanz2s6z5&st=ztz7sl49&raw=1" aria-label="Apri immagine 4 - Blerton">
+          <img src="https://www.dropbox.com/scl/fi/thm3fyd5eigr6r5yzjwmh/20240630_210859.jpg?rlkey=yvkiuvi6rivip64tuanz2s6z5&st=ztz7sl49&raw=1" alt="Blerton in servizio serale - foto 4" class="rounded-xl object-cover w-full h-56" />
+        </div>
+        <!-- Video (mantengo la sorgente originale) -->
+        <div class="gallery-item rounded-xl hairline object-cover w-full h-56" tabindex="0" data-type="video" data-src="https://www.dropbox.com/scl/fi/yrbmp235yqei06thxl1lh/VID_20250818_075054_460.mp4?rlkey=yzr84ixtsaib8qcjasliq88i4&st=66c97gwk&raw=1" aria-label="Apri video - Blerton">
+          <video class="w-full rounded-xl object-cover h-56" controls width="288" height="224" aria-label="Video Blerton">
+            <source src="https://www.dropbox.com/scl/fi/yrbmp235yqei06thxl1lh/VID_20250818_075054_460.mp4?rlkey=yzr84ixtsaib8qcjasliq88i4&st=66c97gwk&raw=1" type="video/webm" />
+            <!-- fallback text -->
+            Il tuo browser non supporta il video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Anteprima immagine o video">
+    <div id="lightbox-inner" role="document">
+      <button class="lb-prev" aria-label="Immagine precedente" title="Precedente" style="display:none;">◀</button>
+      <div id="lb-media-wrap" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">
+        <!-- image or video will be injected here -->
+      </div>
+      <button class="lb-next" aria-label="Immagine successiva" title="Successivo" style="display:none;">▶</button>
+      <button class="lb-close" aria-label="Chiudi anteprima" title="Chiudi">✕</button>
+      <div class="lb-caption" aria-hidden="true" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    // LANG SWITCH
+    const langSwitch = document.getElementById('langSwitch');
+    const it = document.getElementById('it');
+    const en = document.getElementById('en');
+    let currentLang = 'it';
+    langSwitch.addEventListener('click', () => {
+      if (currentLang === 'it') {
+        it.classList.add('hidden');
+        en.classList.remove('hidden');
+        langSwitch.textContent = 'Italiano';
+        currentLang = 'en';
+      } else {
+        en.classList.add('hidden');
+        it.classList.remove('hidden');
+        langSwitch.textContent = 'English';
+        currentLang = 'it';
+      }
+    });
+
+    // LIGHTBOX CORE
+    (function(){
+      const gallery = document.getElementById('gallery');
+      const items = Array.from(gallery.querySelectorAll('.gallery-item'));
+      const lb = document.getElementById('lightbox');
+      const lbInner = document.getElementById('lightbox-inner');
+      const lbWrap = document.getElementById('lb-media-wrap');
+      const lbClose = lb.querySelector('.lb-close');
+      const lbPrev = lb.querySelector('.lb-prev');
+      const lbNext = lb.querySelector('.lb-next');
+      const lbCaption = lb.querySelector('.lb-caption');
+
+      let currentIndex = -1;
+
+      // Helper to clear media
+      function clearLightbox() {
+        lbWrap.innerHTML = '';
+        lbCaption.style.display = 'none';
+        lbPrev.style.display = 'none';
+        lbNext.style.display = 'none';
+      }
+
+      function openLightbox(index) {
+        currentIndex = index;
+        clearLightbox();
+
+        const item = items[currentIndex];
+        const type = item.getAttribute('data-type');
+        const src = item.getAttribute('data-src') || item.querySelector('img')?.src || item.querySelector('video > source')?.src;
+
+        if (!src) return;
+
+        if (type === 'video') {
+          // create video element with controls + autoplay
+          const video = document.createElement('video');
+          video.setAttribute('controls','');
+          video.setAttribute('playsinline','');
+          video.setAttribute('autoplay','');
+          video.style.maxWidth = '100%';
+          video.style.maxHeight = '90vh';
+          const source = document.createElement('source');
+          source.src = src;
+          // try to preserve type if present on original
+          const origSource = item.querySelector('video > source');
+          if (origSource && origSource.type) source.type = origSource.type;
+          video.appendChild(source);
+          lbWrap.appendChild(video);
+          // load and play (some browsers require user gesture, but since we opened by click it's fine)
+          video.load();
+          const playPromise = video.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(()=>{/* autoplay might be blocked; user can press play */});
+          }
+        } else {
+          // image
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = item.querySelector('img')?.alt || '';
+          img.loading = 'eager';
+          lbWrap.appendChild(img);
+        }
+
+        // Caption: use alt or aria-label if available
+        const captionText = item.querySelector('img')?.alt || item.getAttribute('aria-label') || '';
+        if (captionText) {
+          lbCaption.textContent = captionText;
+          lbCaption.style.display = 'block';
+        }
+
+        // prev/next visibility
+        if (items.length > 1) {
+          lbPrev.style.display = 'block';
+          lbNext.style.display = 'block';
+        }
+
+        // open overlay
+        lb.classList.remove('hidden');
+        setTimeout(()=> lb.classList.add('open'), 10);
+
+        // focus for accessibility
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        // wait for animation then hide
+        setTimeout(()=> {
+          lb.classList.add('hidden');
+          clearLightbox();
+          // return focus to the active thumbnail if possible
+          const returnTo = items[currentIndex];
+          if (returnTo) returnTo.focus();
+          currentIndex = -1;
+        }, 220);
+      }
+
+      function showPrev() {
+        if (currentIndex > 0) openLightbox(currentIndex - 1);
+      }
+      function showNext() {
+        if (currentIndex < items.length - 1) openLightbox(currentIndex + 1);
+      }
+
+      // bind click & keyboard on thumbnails
+      items.forEach((el, idx) => {
+        // click on the container or the inner media opens lightbox
+        el.addEventListener('click', (e) => {
+          // avoid opening if clicking native video controls (on the thumbnail video)
+          // but in most cases we want to open the LB even if clicking video area
+          openLightbox(idx);
+        });
+
+        // keyboard (Enter/Space) for accessibility
+        el.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      // controls
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', showPrev);
+      lbNext.addEventListener('click', showNext);
+
+      // click overlay background to close (but not clicks on inner content)
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLightbox();
+      });
+
+      // keyboard navigation: Esc to close, arrows to navigate
+      document.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowLeft') showPrev();
+          else if (e.key === 'ArrowRight') showNext();
+        }
+      });
+
+      // Prevent page scrolling when lightbox is open (nice UX)
+      const observer = new MutationObserver(() => {
+        if (lb.classList.contains('open')) {
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+        }
+      });
+      observer.observe(lb, { attributes: true, attributeFilter: ['class'] });
+
+      // Clean up on unload (optional)
+      window.addEventListener('beforeunload', () => observer.disconnect());
+    })();
+  </script>
+</body>
+</html>
